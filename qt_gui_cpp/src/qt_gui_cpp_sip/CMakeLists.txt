@@ -43,16 +43,6 @@ set(_qt_gui_cpp_sip_LIBRARIES
   qt_gui_cpp
 )
 
-# sip needs libraries to have resolved paths and cannot link to cmake targets
-foreach(_lib_name ${_qt_gui_cpp_sip_LIBRARIES})
-  if(TARGET ${_lib_name})
-    # Use a nifty cmake generator expression to resolve the target location
-    list(APPEND qt_gui_cpp_sip_LIBRARIES $<TARGET_FILE:${_lib_name}>)
-  else()
-    # This library should work as is
-    list(APPEND qt_gui_cpp_sip_LIBRARIES ${_lib_name})
-  endif()
-endforeach()
 
 find_package(python_qt_binding REQUIRED)
 include(${python_qt_binding_DIR}/sip_helper.cmake)
@@ -71,7 +61,7 @@ if(sip_helper_FOUND)
     SOURCE_DIR ${PROJECT_SOURCE_DIR}/src/qt_gui_cpp_sip
     LIBRARY_DIR ${CMAKE_CURRENT_BINARY_DIR}
     DEPENDS ${qt_gui_cpp_sip_DEPENDENT_FILES}
-    DEPENDENCIES qt_gui_cpp
+    DEPENDENCIES qt_gui_cpp ${deps_libraries}
   )
 
   if(APPLE)
